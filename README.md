@@ -14,3 +14,8 @@ Tough problem for part 2! Took me a bit to figure out how the rotated squares we
 
 For the complexity, let $R$ and $C$ denote the grid size, while $t$ is the number of trees. Also denote the average number of trees per row by $\bar t_r$, so that $t = R \bar t_r$. My part 1 solution has complexity $\mathcal O(R (C + \bar t_r^2))$, which is $\mathcal O(RC^2)$ in the worst case. But I suspect that $\bar t_r = \mathcal O(\sqrt C)$ for most inputs, which would make the complexity $\mathcal O(RC)$.
 Part 2 is $\mathcal O(t^2)$, which would be $\mathcal O((RC)^2)$ in the worst case and $\mathcal O(R^2 C)$ under the $\sqrt C$-assumption.
+
+## Day 04
+I REALLY struggled with this one. In hindsight, it seems fairly easy, but sometimes it just is like that. For part 1, I originally wanted to do implement an algorithm which incrementally builds a solution, a bit like dynamic programming. Except that I couldn't really figure out how to do it exactly. Then, I switched to a brute force with some simple exceptions, which took me ages to debug, although it did eventually give me the answer for part 1 (I decided to keep it in the repo: `04_bad.py`). But I tackled it from the wrong direction: I generated a hypothesis for the entire string and then found the shortest generating prefix.
+
+Luckily for part 2, I stopped being stupid and actually came up with a smart solution. If you instead make a hypothesis on the length of the shortest generating prefix, it is much easier to check whether it works: simply compare its repetition with the real string while filling in the wildcards (`?`) along the way. The last step is crucial and makes the brute force feasible even for the concatenated string.
