@@ -22,3 +22,8 @@ Luckily for part 2, I stopped being stupid and actually came up with a smart sol
 
 ## Day 05
 Just BFS. In general, the complexity is $\mathcal O(V + E)$, but in this case, it actually depends on the answer, not the input size, since $V$ is the number of unique reachable values (at least in part 2).
+
+## Day 06
+This was a nice problem. For part 1, you can just choose some coordinates for one of the corners as well as the direction of its two neighbors, and the rest of the coordinates then emerge uniquely.
+
+For part 2, I just brute force all symmetries of the square (see [Dihedral group of order 8](https://en.wikipedia.org/wiki/Dihedral_group_of_order_8)) and use the first one that works (which should also be the only one). After computing the shift, we can extract the 2026 coordinate.
