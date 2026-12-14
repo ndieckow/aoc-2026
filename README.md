@@ -1,5 +1,5 @@
 # Advent of Code 2026
-This repository contains my solutions for Advent of Code 2026. I'll also occasionally comment on each problem, such as the complexity of my solution.
+This repository contains my solutions for Advent of Code 2026. I'll also occasionally comment on each problem, such as the complexity of my solution. I was travelling from day 7 to day 12, so I unfortunately didn't have as much time to work on the puzzles during that period.
 
 The complexity estimates are usually stated in terms of input length or size, although that's not always so clean. If a problem statement fixes the size of something (like the number of colors in day 2), I'll consider it a constant. But if a problem considers, let's say, a grid of a fixed size, I might still state the complexity in terms of the grid size, because it just makes sense.
 
@@ -27,3 +27,11 @@ Just BFS. In general, the complexity is $\mathcal O(V + E)$, but in this case, i
 This was a nice problem. For part 1, you can just choose some coordinates for one of the corners as well as the direction of its two neighbors, and the rest of the coordinates then emerge uniquely.
 
 For part 2, I just brute force all symmetries of the square (see [Dihedral group of order 8](https://en.wikipedia.org/wiki/Dihedral_group_of_order_8)) and use the first one that works (which should also be the only one). After computing the shift, we can extract the 2026 coordinate.
+
+## Day 07
+Part 1 is easy, but then part 2 is quite unexpected. This is essentially a CSP, and I think you can perhaps solve it using standard CSP algorithms. But it is also possible to transform everything into a very big linear system and then just solve it, which seems to be the easier approach. Basically, "A is between B and C" translates into $A + B - 2C = 0$ while "A is (x,y) from B" becomes $A = B + (x,y)$ and "A is at (x,y)" is of course $A = (x,y)$ (in all cases, these are actually two equations, one for each coordinate).
+However, this system is underdetermined and `np.linalg.lstsq` doesn't yield a good solution. So it's better to frame it as a linear program instead (optimizing for nothing, but satisfying the equality constraints).
+If you require that every variable be an integer, you won't find a solution. This threw me off, because I was expecting each point to have integer coordinates, but nothing in the problem statement requires that.
+
+## Day 08
+This was a nasty problem. Like yesterday, part 1 was deceptively easy, as you can just simulate the password generation procedure. This approach fails for part 2 because generating the password until for the desired length would take forever. The key observation is that the part we care about is generated in the $n$-th step of the procedure, where $n$ is the smallest integer satisfying $s + \sum_{i=1}^n i \geq \mathrm{start} + 10^{14} + \mathrm{length}$. Because the $n$-th step makes use of `pw[n-1 : 2*n-1]` we have all the information we need once the password has length at least $2n-1$. This turns out to be quite feasible (around 15 seconds on my PC). Finding this $n$ comes down to solving a quadratic equation since $\sum_{i=1}^n = \frac{n^2+n}{2}$, and is fast. The tricky step is actually finding the right starting index within the generated string. For me, this was the main source of frustration but I eventually got it after several conceptual mistakes and off-by-one errors.
